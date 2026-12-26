@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manish Jaju | Cybersecurity</title>
+<meta name="description" content="I am Manish Jaju, a CEH-certified cybersecurity undergraduate in Bengaluru. I build security tools in Python and work across offensive and defensive security.">
+<meta property="og:title" content="Manish Jaju | Cybersecurity">
+<meta property="og:description" content="CEH-certified cybersecurity undergraduate and Python tool builder. Six main projects with recordings and small demos.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://me-pink-mu.vercel.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f5f6f8">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preload" href="assets/fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="lib.js" defer></script>
+<script src="app.js" defer></script>
+<script src="fx.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="#main">Manish Jaju</a>
+<nav aria-label="Main"><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#certificates">Certificates</a><a href="#experience">Experience</a><a href="#links">Links</a></nav><button type="button" id="theme" aria-pressed="false" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+</div>
+</header>
+<main id="main">
+<section class="hero">
+<div class="wrap hero-grid">
+<div class="who">
+<figure class="photo" id="photo">
+<div class="ph" aria-hidden="true"><span>MJ</span></div>
+<img id="me" src="assets/me.jpg" alt="Photo of Manish Jaju" width="800" height="1000">
+</figure>
+<h1>Manish Jaju</h1>
+<p class="handle">@m524security</p>
+</div>
+<div class="about">
+<p class="role">Cybersecurity undergraduate, Bengaluru</p>
+<p class="desc">I&rsquo;m a B.Tech student in Computer Science and Engineering (Cybersecurity) at Dayananda Sagar University in Bengaluru, graduating in 2027, and I&rsquo;m CEH certified. I work on both sides of security: penetration testing, red teaming, web and API security, vulnerability management and threat detection.</p>
+<p class="desc">I build my own tools in Python. So far that&rsquo;s 13 public projects, including a web and API scanner with 100 detection modules, a SOC automation platform that maps 44 MITRE ATT&amp;CK techniques, and a multi-agent AI pentesting framework that writes every action to a tamper-evident audit log. I also research vulnerabilities on HackerOne, Bugcrowd and Intigriti, and I&rsquo;m working on AI-assisted penetration testing and LLM fine-tuning.</p>
+<ul class="facts"><li>Offensive and defensive security</li><li>Python tool builder</li><li>AI automation scripts for penetration testing</li><li>Open to internships and entry-level roles</li></ul>
+<ul class="stats">
+<li><b>13</b><span>public projects</span></li>
+<li><b>1,000+</b><span>automated tests passing</span></li>
+<li><b>20</b><span>certificates</span></li>
+</ul>
+<p class="actions"><a class="btn" href="#projects">View projects</a><a class="btn ghost" href="assets/Manish-Jaju-Resume.pdf" download>Download résumé</a><a class="btn ghost" href="#links">Contact</a></p>
+</div>
+</div>
+</section>
+<section class="band" id="projects">
+<div class="wrap projects-head"><h2 class="rv">Projects</h2><p class="lead rv">Six main projects. Each has a recording of the real tool, and most have a small version you can try in the browser. The test counts come from running each project&rsquo;s own suite.</p></div>
+<article class="project wide" id="corvus">
+<div class="wrap card">
+<figure class="screen rv"><video muted loop playsinline controls preload="none" poster="assets/media/corvus-terminal.webp" aria-label="CORVUS in action"><source src="assets/media/corvus-loop.mp4" type="video/mp4"></video><figcaption>Terminal recording of a scan</figcaption></figure>
+<div class="info rv">
+<header><img class="logo" src="assets/logos/corvus.svg" alt="" width="56" height="56"><div><h3>CORVUS</h3><p class="kind">Web and API vulnerability scanner</p></div></header>
+<ul class="points"><li>100 detection modules cover the OWASP Web and API Top 10 classes of weakness.</li><li>A decision engine picks the next test by expected value instead of running a fixed checklist.</li><li>Out-of-band (OAST) verification confirms blind findings, which cuts false positives.</li><li>The CVSS v3.1 scorer is my own and matches all 11 FIRST.org reference vectors.</li><li>Includes continuous integration.</li></ul>
+<p class="stat"><b>43</b><span>automated tests passing</span></p>
+<ul class="chips"><li>Python</li><li>OAST</li><li>CVSS v3.1</li><li>Decision engine</li></ul>
+<p><a class="repo" href="https://github.com/m524security/CORVUS" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="9" r="2.2"/><path d="M6 7.2v9.6M18 11.2c0 4-6 3-12 6"/></svg><span>github.com/m524security/CORVUS</span></a></p>
+</div>
+<details class="try"><summary>Try a small version in your browser</summary><div class="try-body"><h3>Score a finding with CVSS v3.1</h3>
+<p class="big"><output id="score"></output> <span id="sev" class="tag"></span></p>
+<p class="vector" id="vector"></p>
+<form id="cvss"><fieldset class="seg"><legend>Attack vector</legend><div><label><input type="radio" name="AV" value="N" checked><span>Network</span></label><label><input type="radio" name="AV" value="A"><span>Adjacent</span></label><label><input type="radio" name="AV" value="L"><span>Local</span></label><label><input type="radio" name="AV" value="P"><span>Physical</span></label></div></fieldset><fieldset class="seg"><legend>Complexity</legend><div><label><input type="radio" name="AC" value="L" checked><span>Low</span></label><label><input type="radio" name="AC" value="H"><span>High</span></label></div></fieldset><fieldset class="seg"><legend>Privileges needed</legend><div><label><input type="radio" name="PR" value="N" checked><span>None</span></label><label><input type="radio" name="PR" value="L"><span>Low</span></label><label><input type="radio" name="PR" value="H"><span>High</span></label></div></fieldset><fieldset class="seg"><legend>User interaction</legend><div><label><input type="radio" name="UI" value="N" checked><span>None</span></label><label><input type="radio" name="UI" value="R"><span>Required</span></label></div></fieldset><fieldset class="seg"><legend>Scope</legend><div><label><input type="radio" name="S" value="U" checked><span>Unchanged</span></label><label><input type="radio" name="S" value="C"><span>Changed</span></label></div></fieldset><fieldset class="seg"><legend>Confidentiality impact</legend><div><label><input type="radio" name="C" value="H" checked><span>High</span></label><label><input type="radio" name="C" value="L"><span>Low</span></label><label><input type="radio" name="C" value="N"><span>None</span></label></div></fieldset><fieldset class="seg"><legend>Integrity impact</legend><div><label><input type="radio" name="I" value="H" checked><span>High</span></label><label><input type="radio" name="I" value="L"><span>Low</span></label><label><input type="radio" name="I" value="N"><span>None</span></label></div></fieldset><fieldset class="seg"><legend>Availability impact</legend><div><label><input type="radio" name="A" value="H" checked><span>High</span></label><label><input type="radio" name="A" value="L"><span>Low</span></label><label><input type="radio" name="A" value="N"><span>None</span></label></div></fieldset></form></div></details>
+</div>
+</article>
+<article class="project flip" id="exonerve">
+<div class="wrap card">
+<figure class="screen rv"><video muted loop playsinline controls preload="none" poster="assets/media/exonerve-poster.webp" aria-label="EXONERVE in action"><source src="assets/media/exonerve-dashboard.mp4" type="video/mp4"></video><figcaption>Screen recording of the dashboard</figcaption></figure>
+<div class="info rv">
+<header><img class="logo" src="assets/logos/exonerve.svg" alt="" width="56" height="56"><div><h3>EXONERVE</h3><p class="kind">SOC automation and ransomware containment</p></div></header>
+<ul class="points"><li>Detects an attack, isolates the infected host at the network layer and fails over to a warm standby in 0.8 seconds.</li><li>A 35-rule Sigma engine maps to 44 MITRE ATT&amp;CK techniques.</li><li>A replay of 31 attack techniques is detected in full, and all 44 built-in checks pass.</li><li>369 of 375 tests pass; 6 are skipped.</li></ul>
+<p class="stat"><b>369</b><span>automated tests passing</span></p>
+<ul class="chips"><li>Python</li><li>Sigma rules</li><li>MITRE ATT&amp;CK</li><li>Network isolation</li></ul>
+<p><a class="repo" href="https://github.com/m524security/EXONERVE" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="9" r="2.2"/><path d="M6 7.2v9.6M18 11.2c0 4-6 3-12 6"/></svg><span>github.com/m524security/EXONERVE</span></a></p>
+</div>
+<details class="try"><summary>Try a small version in your browser</summary><div class="try-body"><h3>Detonate ransomware and watch containment</h3>
+<svg id="net" viewBox="0 0 420 260" role="img" aria-label="Network of hosts around a switch"><line data-link="pc" x1="210" y1="130" x2="80" y2="60"/><line data-link="web" x1="210" y1="130" x2="80" y2="200"/><line data-link="db" x1="210" y1="130" x2="340" y2="60"/><line data-link="standby" x1="210" y1="130" x2="340" y2="200"/><g data-node="pc"><circle cx="80" cy="60" r="22"/><text x="80" y="100">Finance PC</text></g><g data-node="web"><circle cx="80" cy="200" r="22"/><text x="80" y="240">Web server</text></g><g data-node="sw"><circle cx="210" cy="130" r="22"/><text x="210" y="170">Network</text></g><g data-node="db"><circle cx="340" cy="60" r="22"/><text x="340" y="100">Database</text></g><g data-node="standby"><circle cx="340" cy="200" r="22"/><text x="340" y="240">Standby</text></g></svg>
+<p class="actions"><button class="btn danger" id="attack">Run attack on Finance PC</button> <button class="btn ghost" id="heal">Reset</button></p>
+<ol class="log" id="exo-log" aria-live="polite"></ol>
+<figure class="rec"><img src="assets/exonerve-demo.gif" alt="Terminal recording of demo.py: ransomware is detected, the host is blocked, a standby takes over and the service is restored in 0.8 seconds" loading="lazy" width="1000" height="620"><figcaption class="small">Recording of the real tool running demo.py.</figcaption></figure></div></details>
+</div>
+</article>
+<article class="project wide" id="hivebreach">
+<div class="wrap card">
+<figure class="screen rv"><video muted loop playsinline controls preload="none" poster="assets/media/hivebreach-terminal.webp" aria-label="HiveBreach in action"><source src="assets/media/hivebreach-loop.mp4" type="video/mp4"></video><figcaption>Terminal recording of the scope tests</figcaption></figure>
+<div class="info rv">
+<header><img class="logo" src="assets/logos/hivebreach.svg" alt="" width="56" height="56"><div><h3>HiveBreach</h3><p class="kind">Multi-agent AI pentesting framework</p></div></header>
+<ul class="points"><li>41 specialist agents cover reconnaissance, web, cloud, mobile and AI targets.</li><li>A deterministic scope check, not a language model, approves every action before it runs.</li><li>Every action goes into an HMAC-chained audit log, so tampering shows up.</li><li>Runs inside a Docker sandbox.</li></ul>
+<p class="stat"><b>341</b><span>automated tests passing</span></p>
+<ul class="chips"><li>Python</li><li>Multi-agent</li><li>Docker</li><li>HMAC audit log</li></ul>
+<p><a class="repo" href="https://github.com/m524security/HIVEBREACH" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="9" r="2.2"/><path d="M6 7.2v9.6M18 11.2c0 4-6 3-12 6"/></svg><span>github.com/m524security/HIVEBREACH</span></a></p>
+</div>
+<details class="try"><summary>Try a small version in your browser</summary><div class="try-body"><h3>Ask an agent to act, then try to rewrite history</h3>
+<p class="small">In scope: <code>*.lab.example</code> and <code>10.10.0.0/16</code></p>
+<form id="gate">
+<label>Target<input id="target" value="api.lab.example" autocomplete="off" spellcheck="false" maxlength="80"></label>
+<label>Action<select id="action"><option>Port scan</option><option>Web crawl</option><option>Wipe disk</option></select></label>
+<button class="btn">Request action</button>
+</form>
+<ol class="log" id="audit" aria-live="polite"></ol>
+<p class="actions"><button class="btn danger" id="tamper">Edit the first entry</button> <button class="btn ghost" id="verify">Verify the chain</button></p>
+<p class="verdict" id="chain-result" role="status"></p></div></details>
+</div>
+</article>
+<article class="project flip" id="sentrix">
+<div class="wrap card">
+<figure class="screen rv"><video muted loop playsinline controls preload="none" poster="assets/media/sentrix-poster.webp" aria-label="SENTRIX in action"><source src="assets/media/sentrix-walkthrough.mp4" type="video/mp4"></video><figcaption>Screen recording of the dashboard</figcaption></figure>
+<div class="info rv">
+<header><img class="logo" src="assets/logos/sentrix.svg" alt="" width="56" height="56"><div><h3>SENTRIX</h3><p class="kind">AI agent for backup recovery readiness</p></div></header>
+<ul class="points"><li>Scores how recoverable each system&rsquo;s backups are, instead of trusting a &ldquo;successful&rdquo; job status.</li><li>Recovery evidence decays exponentially, with a half-life set for each system tier.</li><li>Schedules restore drills automatically, starting with the weakest evidence.</li><li>Includes a small language model fine-tuned with LoRA and served through Ollama.</li><li>Ships with continuous integration and a security scan.</li></ul>
+<p class="stat"><b>80</b><span>automated tests passing</span></p>
+<ul class="chips"><li>Python</li><li>FastAPI</li><li>React</li><li>LoRA</li><li>Ollama</li></ul>
+<p><a class="repo" href="https://github.com/m524security/SENTRIX" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="9" r="2.2"/><path d="M6 7.2v9.6M18 11.2c0 4-6 3-12 6"/></svg><span>github.com/m524security/SENTRIX</span></a></p>
+</div>
+<details class="try"><summary>Try a small version in your browser</summary><div class="try-body"><h3>How much do you still trust that backup?</h3>
+<fieldset class="seg"><legend>System tier</legend><div><label><input type="radio" name="tier" value="7"><span>Critical</span></label><label><input type="radio" name="tier" value="30" checked><span>Important</span></label><label><input type="radio" name="tier" value="90"><span>Archive</span></label></div></fieldset>
+<p class="big"><output id="conf">100%</output> <span id="conf-word" class="tag"></span></p>
+<svg id="curve" viewBox="0 0 400 140" role="img" aria-label="Recovery confidence falling over the days since the last restore drill"><path d=""/><circle r="7"/></svg>
+<label class="range">Days since last restore drill: <b id="days-out">45</b><input id="days" type="range" min="0" max="180" value="45"></label>
+<button class="btn" id="drill">Run a restore drill</button>
+<p class="small">Half-lives here are examples: 7, 30 and 90 days.</p></div></details>
+</div>
+</article>
+<article class="project wide" id="agentic">
+<div class="wrap card">
+<figure class="screen rv"><video muted loop playsinline controls preload="none" poster="assets/media/agentic-terminal.webp" aria-label="Agentic OS Registry in action"><source src="assets/media/agentic-loop.mp4" type="video/mp4"></video><figcaption>Terminal recording of the validator and a search</figcaption></figure>
+<div class="info rv">
+<header><img class="logo" src="assets/logos/agentic.svg" alt="" width="56" height="56"><div><h3>Agentic OS Registry</h3><p class="kind">Catalogue of AI agents and a controller to run them</p></div></header>
+<ul class="points"><li>435 AI agents in 30 groups, plus 33 skills. Each agent is a system prompt and a manifest.</li><li>Runs on hosted APIs or on a small local model, such as a 2B model on Ollama, through one adapter.</li><li>Installs as a ready-made Claude Code pack of 435 subagents.</li><li>A validator checks every prompt in the catalogue.</li></ul>
+<p class="stat"><b>130</b><span>automated tests passing</span></p>
+<ul class="chips"><li>Python</li><li>Multi-agent</li><li>Ollama</li><li>Claude Code</li></ul>
+<p><a class="repo" href="https://github.com/m524security/Agentic-os-registry" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="9" r="2.2"/><path d="M6 7.2v9.6M18 11.2c0 4-6 3-12 6"/></svg><span>github.com/m524security/Agentic-os-registry</span></a></p>
+</div>
+
+</div>
+</article>
+<article class="project flip" id="stegosuite">
+<div class="wrap card">
+<figure class="screen rv"><video muted loop playsinline controls preload="none" poster="assets/media/stego-poster.webp" aria-label="Secure StegoSuite in action"><source src="assets/media/stego-walkthrough.mp4" type="video/mp4"></video><figcaption>Screen recording of the web app</figcaption></figure>
+<div class="info rv">
+<header><img class="logo" src="assets/logos/stegosuite.svg" alt="" width="56" height="56"><div><h3>Secure StegoSuite</h3><p class="kind">Encrypted steganography web app</p></div></header>
+<ul class="points"><li>Encrypts a file, then hides it in an image, WAV audio, video or text, so there are 4 carrier types.</li><li>Uses AES-256-GCM or ChaCha20-Poly1305, with keys derived using Argon2id.</li><li>A wrong password fails an integrity check and reveals nothing.</li></ul>
+<p class="stat"><b>26</b><span>automated tests passing</span></p>
+<ul class="chips"><li>Python</li><li>Flask</li><li>AES-256-GCM</li><li>Argon2id</li></ul>
+<p><a class="repo" href="https://github.com/m524security/GUI-STEGNOGRAPHY" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="9" r="2.2"/><path d="M6 7.2v9.6M18 11.2c0 4-6 3-12 6"/></svg><span>github.com/m524security/GUI-STEGNOGRAPHY</span></a></p>
+</div>
+<details class="try"><summary>Try a small version in your browser</summary><div class="try-body"><h3>Hide a message inside a picture</h3>
+<canvas id="art" width="320" height="200" role="img" aria-label="Generated picture that carries the hidden message"></canvas>
+<label>Secret message<input id="secret" value="The key is under the third server." maxlength="200"></label>
+<label>Passphrase<input id="pass" value="open-sesame" autocomplete="off" maxlength="64"></label>
+<p class="actions"><button class="btn" id="hide">Encrypt and hide</button> <button class="btn ghost" id="show">Extract</button> <button class="btn ghost" id="bits" aria-pressed="false">Show changed pixels</button></p>
+<p class="verdict" id="stego-result" role="status"></p>
+<p class="small">This demo uses AES-256-GCM with PBKDF2, which browsers support. The app itself uses Argon2id.</p></div></details>
+</div>
+</article>
+<div class="wrap">
+<h3 class="rv">More repositories</h3>
+<ul class="others rv"><li><a href="https://github.com/m524security/STEGNOGRAPHY-CLI" target="_blank" rel="noopener">Steganography CLI</a><p>Command-line steganography that hides AES-256-GCM encrypted messages in 3 media types. 12 tests pass.</p><small>Python, NumPy</small></li><li><a href="https://github.com/m524security/AXON-TREE" target="_blank" rel="noopener">AXON Tree</a><p>A Claude skill that keeps a session&rsquo;s decisions and blockers as a context graph, so a new session can pick up where the last one stopped. 31 tests pass.</p><small>Claude Skills</small></li><li><a href="https://github.com/m524security/ZERON" target="_blank" rel="noopener">ZERON</a><p>A Claude skill that keeps answers about uploaded documents complete and grounded in the file. 4 output rules and 10 evaluation cases.</p><small>Claude Skills, evals</small></li><li><a href="https://github.com/m524security/CONTEXT-MAP-SKILL" target="_blank" rel="noopener">Context Map</a><p>A Claude skill that saves the state of a session automatically as a compressed map. 5 example maps are included.</p><small>Claude Skills</small></li><li><a href="https://github.com/m524security/AIPT" target="_blank" rel="noopener">AIPT</a><p>My notes on AI-assisted penetration testing and red teaming, in two phase-by-phase methodologies mapped to MITRE ATT&amp;CK and OWASP.</p><small>Markdown reference</small></li><li><a href="https://github.com/m524security/CRYPTOGRAPHY" target="_blank" rel="noopener">Caesar Cipher</a><p>A Caesar cipher in Java, with a flow diagram of how it works.</p><small>Java</small></li></ul>
+</div>
+</section>
+<section class="band" id="skills">
+<div class="wrap">
+<h2 class="rv">Skills</h2>
+<div class="skillgrid"><div class="skillgroup orange rv"><h3>Languages</h3><ul><li>Python</li><li>C</li><li>C++</li><li>Java</li><li>Bash</li></ul></div><div class="skillgroup teal rv"><h3>Frameworks</h3><ul><li>MITRE ATT&amp;CK</li><li>OWASP Top 10</li></ul></div><div class="skillgroup pink rv"><h3>Tools and cloud</h3><ul><li>Wireshark</li><li>Linux</li><li>Ollama</li><li>NumPy</li><li>AWS cloud security fundamentals</li><li>Prompt engineering</li></ul></div><div class="skillgroup blue rv"><h3>Security</h3><ul><li>Penetration testing</li><li>Red teaming</li><li>Web and API security</li><li>Vulnerability management</li><li>Threat detection</li><li>Incident response</li><li>Identity and access management</li><li>SIEM and IDS</li><li>Cryptography</li><li>LLM fine-tuning</li><li class="hl">AI penetration testing</li><li class="hl">AI security research</li></ul></div></div>
+</div>
+</section>
+<section class="band" id="certificates">
+<div class="wrap">
+<h2 class="rv">Certificates</h2>
+<p class="lead">Three certificates are shown first. Select any certificate to read it in full.</p>
+
+<ul class="certs">
+<li><a class="cert" href="assets/certs/ceh.webp" data-pdf="assets/certs/ceh.pdf"><img src="assets/certs/ceh.webp" alt="" loading="lazy"><strong>Certified Ethical Hacker</strong><span>EC-Council, May 2026</span></a></li>
+<li><a class="cert" href="assets/certs/google.webp" data-pdf="assets/certs/google.pdf" data-verify="https://coursera.org/verify/professional-cert/FX1O97IAN8F2"><img src="assets/certs/google.webp" alt="" loading="lazy"><strong>Google Cybersecurity Professional Certificate</strong><span>Google on Coursera, Aug 2025</span></a></li>
+<li><a class="cert" href="assets/certs/wallarm.webp" data-pdf="assets/certs/wallarm.pdf"><img src="assets/certs/wallarm.webp" alt="" loading="lazy"><strong>API Security Certified Associate</strong><span>Wallarm, Apr 2026</span></a></li>
+</ul>
+<details class="more"><summary class="btn ghost">Show the other 17 certificates</summary>
+<h3>Security courses</h3>
+<ul class="certs">
+<li><a class="cert" href="assets/certs/ceh-course.webp"><img src="assets/certs/ceh-course.webp" alt="" loading="lazy"><strong>CEH v13 AI course</strong><span>EC-Council, Mar 2026</span></a></li>
+<li><a class="cert" href="assets/certs/apisec.webp" data-pdf="assets/certs/apisec.pdf" data-verify="https://www.credly.com/badges/64275802-2829-4ebf-9c77-b752ca037fdb"><img src="assets/certs/apisec.webp" alt="" loading="lazy"><strong>API Security Fundamentals</strong><span>APIsec University, Jul 2025</span></a></li>
+<li><a class="cert" href="assets/certs/wireshark.webp"><img src="assets/certs/wireshark.webp" alt="" loading="lazy"><strong>Wireshark for Ethical Hackers</strong><span>EC-Council, Oct 2025</span></a></li>
+<li><a class="cert" href="assets/certs/sqli.webp"><img src="assets/certs/sqli.webp" alt="" loading="lazy"><strong>SQL Injection Attacks</strong><span>EC-Council, Oct 2025</span></a></li>
+<li><a class="cert" href="assets/certs/ibm.webp" data-pdf="assets/certs/ibm.pdf" data-verify="https://www.credly.com/badges/e92c998d-0896-42ed-a4c7-0966b8634af4"><img src="assets/certs/ibm.webp" alt="" loading="lazy"><strong>Cybersecurity Fundamentals</strong><span>IBM SkillsBuild, Apr 2026</span></a></li>
+<li><a class="cert" href="assets/certs/cisco-intro.webp" data-pdf="assets/certs/cisco-intro.pdf"><img src="assets/certs/cisco-intro.webp" alt="" loading="lazy"><strong>Introduction to Cybersecurity</strong><span>Cisco Networking Academy, Jul 2025</span></a></li>
+</ul>
+<h3>Defence, cloud and network</h3>
+<ul class="certs">
+<li><a class="cert" href="assets/certs/pa-soc.webp" data-pdf="assets/certs/pa-soc.pdf"><img src="assets/certs/pa-soc.webp" alt="" loading="lazy"><strong>Security Operations Fundamentals</strong><span>Palo Alto Networks, Jul 2026</span></a></li>
+<li><a class="cert" href="assets/certs/pa-network.webp" data-pdf="assets/certs/pa-network.pdf"><img src="assets/certs/pa-network.webp" alt="" loading="lazy"><strong>Network Security Fundamentals</strong><span>Palo Alto Networks, Jul 2026</span></a></li>
+<li><a class="cert" href="assets/certs/pa-cloud.webp" data-pdf="assets/certs/pa-cloud.pdf"><img src="assets/certs/pa-cloud.webp" alt="" loading="lazy"><strong>Cloud Security Fundamentals</strong><span>Palo Alto Networks, Jul 2026</span></a></li>
+<li><a class="cert" href="assets/certs/pa-cyber.webp" data-pdf="assets/certs/pa-cyber.pdf"><img src="assets/certs/pa-cyber.webp" alt="" loading="lazy"><strong>Cybersecurity Fundamentals</strong><span>Palo Alto Networks, Jun 2026</span></a></li>
+<li><a class="cert" href="assets/certs/aws.webp" data-pdf="assets/certs/aws.pdf" data-verify="https://www.credly.com/go/q26c7QT3"><img src="assets/certs/aws.webp" alt="" loading="lazy"><strong>Cloud Security Foundations</strong><span>AWS Academy, Mar 2026</span></a></li>
+<li><a class="cert" href="assets/certs/cisco-net.webp" data-pdf="assets/certs/cisco-net.pdf"><img src="assets/certs/cisco-net.webp" alt="" loading="lazy"><strong>Networking Basics</strong><span>Cisco Networking Academy, Jul 2025</span></a></li>
+</ul>
+<h3>Simulations, competition and AI</h3>
+<ul class="certs">
+<li><a class="cert" href="assets/certs/mastercard.webp" data-pdf="assets/certs/mastercard.pdf"><img src="assets/certs/mastercard.webp" alt="" loading="lazy"><strong>Cybersecurity Job Simulation</strong><span>Mastercard on Forage, Jun 2026</span></a></li>
+<li><a class="cert" href="assets/certs/tata.webp" data-pdf="assets/certs/tata.pdf"><img src="assets/certs/tata.webp" alt="" loading="lazy"><strong>Cybersecurity Analyst Job Simulation</strong><span>Tata on Forage, Sep 2025</span></a></li>
+<li><a class="cert" href="assets/certs/deloitte.webp" data-pdf="assets/certs/deloitte.pdf"><img src="assets/certs/deloitte.webp" alt="" loading="lazy"><strong>Cyber Job Simulation</strong><span>Deloitte on Forage, Sep 2025</span></a></li>
+<li><a class="cert" href="assets/certs/cryptnite.webp"><img src="assets/certs/cryptnite.webp" alt="" loading="lazy"><strong>Cryptnite CTF, participation</strong><span>Manipal Institute of Technology with SentinelOne</span></a></li>
+<li><a class="cert" href="assets/certs/claude.webp" data-pdf="assets/certs/claude.pdf"><img src="assets/certs/claude.webp" alt="" loading="lazy"><strong>Claude Platform 101</strong><span>Anthropic</span></a></li>
+</ul>
+</details>
+</div>
+</section>
+<section class="band" id="experience">
+<div class="wrap">
+<h2 class="rv">Experience</h2>
+<ol class="timeline">
+<li><time>Ongoing</time><h3>Bug bounty researcher</h3><p>I research vulnerabilities on three platforms: HackerOne, Bugcrowd and Intigriti.</p></li>
+<li><time>2026</time><h3>Cybersecurity Job Simulation, Mastercard</h3><p>Virtual, on Forage. I designed a phishing email simulation, then analysed the results to find gaps in security awareness and training needs.</p></li>
+<li><time>2025</time><h3>Cybersecurity Analyst Job Simulation, Tata Group</h3><p>Virtual, on Forage. I completed four identity and access management tasks: fundamentals, strategy assessment, solution design and platform integration.</p></li>
+<li><time>2025</time><h3>Cyber Job Simulation, Deloitte</h3><p>Virtual, on Forage. I worked through cybersecurity analysis tasks in a simulated enterprise environment.</p></li>
+</ol>
+<div class="two">
+<div><h3>Education</h3><p>B.Tech in Computer Science and Engineering (Cybersecurity), Dayananda Sagar University, Bengaluru. Expected 2027.</p></div>
+<div><h3>Competitions</h3><p>I competed in the Cryptnite CTF (Manipal Institute of Technology, Bengaluru, with SentinelOne).</p></div>
+</div>
+</div>
+</section>
+<section class="band links" id="links">
+<div class="wrap">
+<h2 class="rv">Find me online</h2>
+<ul class="plats"><li><a class="plat" href="https://github.com/m524security" target=_blank rel=noopener><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="9" r="2.2"/><path d="M6 7.2v9.6M18 11.2c0 4-6 3-12 6"/></svg><strong>GitHub</strong><span>github.com/m524security</span></a></li><li><a class="plat" href="https://linkedin.com/in/m524security" target=_blank rel=noopener><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10.5V16M8 7.6v.1M12 16v-5.5M12 13c0-1.6 1-2.5 2.3-2.5S16.5 11.4 16.5 13V16"/></svg><strong>LinkedIn</strong><span>in/m524security</span></a></li><li><a class="plat" href="https://www.credly.com/users/m524security" target=_blank rel=noopener><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l8 4.5v10l-8 4.5-8-4.5V7z"/><path d="M8.5 12.2l2.5 2.5 4.5-5"/></svg><strong>Credly</strong><span>m524security</span></a></li><li><a class="plat" href="mailto:m524security@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5l8.5 6 8.5-6"/></svg><strong>Email</strong><span>m524security@gmail.com</span></a></li><li><a class="plat" href="assets/Manish-Jaju-Resume.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><strong>Résumé</strong><span>Download PDF</span></a></li></ul>
+</div>
+</section>
+</main>
+<footer class="foot"><p>&copy; 2026 Manish Jaju. All rights reserved.</p></footer>
+<dialog id="viewer" aria-labelledby="v-title">
+<form method="dialog"><button class="btn ghost">Close</button></form>
+<h2 id="v-title"></h2>
+<img id="v-img" src="assets/favicon.svg" alt="">
+<p class="actions"><a class="btn" id="v-pdf" target="_blank" rel="noopener">Open PDF</a> <a class="btn mint" id="v-verify" target="_blank" rel="noopener">Verify with issuer</a></p>
+</dialog>
+</body>
+</html>
